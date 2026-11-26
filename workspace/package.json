@@ -1,0 +1,17 @@
+{
+  "name": "copilot-context-lighting-workshop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local, synthetic lighting exercise for Copilot context optimization",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/app.test.js test/helpers.test.js",
+    "test:exercise": "node --test test/lighting.test.js",
+    "workshop:context": "node lib/context.js",
+    "workshop:measure": "node lib/measure.js",
+    "workshop:reset": "node lib/reset.js"
+  }
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lighting Energy Estimator</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/records.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="hero"><div class="wrap">
+    <p class="eyebrow">Lighting upgrade planning</p>
+    <h1>Lighting Energy Estimator</h1>
+    <p>Estimate annual electricity savings for an existing installation and a proposed upgrade.</p>
+    <p class="notice">Synthetic training data only — not an engineering assessment.</p>
+  </div></header>
+  <main class="wrap">
+    <section aria-labelledby="scenario-heading">
+      <div class="section-heading"><div><p class="eyebrow">Your scenario</p><h2 id="scenario-heading">Lighting inventory</h2><p>Edit the zones, then calculate. Controls reduction is a percentage.</p></div>
+      <button type="button" class="secondary" id="restore">Restore example inputs</button></div>
+      <form id="scenario" novalidate>
+        <div id="zones"></div>
+        <div class="actions"><button type="button" class="secondary" id="add-zone">Add zone</button><button type="submit" id="calculate">Calculate estimate</button></div>
+      </form>
+      <p class="message error" id="error" role="alert" hidden></p>
+    </section>
+    <section aria-labelledby="results-heading">
+      <div class="section-heading"><div><p class="eyebrow">Annual estimate</p><h2 id="results-heading">Energy results</h2><p id="result-status" aria-live="polite">Calculate an estimate to see results.</p></div></div>
+      <div class="cards" id="cards">
+        <article class="card"><h3>Existing energy</h3><p id="baseline">—</p><span>kWh / year</span></article>
+        <article class="card"><h3>Proposed energy</h3><p id="proposed">—</p><span>kWh / year</span></article>
+        <article class="card"><h3>Annual savings</h3><p id="savings">—</p><span>kWh / year</span></article>
+        <article class="card"><h3>Savings percentage</h3><p id="percent">—</p><span>of existing energy</span></article>
+      </div>
+      <div class="table-scroll"><table><caption>Annual energy by zone (kWh/year)</caption><thead><tr><th scope="col">Zone</th><th scope="col">Existing</th><th scope="col">Proposed</th><th scope="col">Savings</th><th scope="col">Savings %</th></tr></thead><tbody id="result-rows"></tbody></table></div>
+      <div class="energy-bars" aria-label="Existing and proposed annual energy">
+        <label for="existing-meter">Existing energy <meter id="existing-meter" min="0" max="1" value="0">0</meter></label>
+        <label for="proposed-meter">Proposed energy <meter id="proposed-meter" min="0" max="1" value="0">0</meter></label>
+      </div>
+      <p id="energy-comparison" class="energy-comparison">Existing and proposed energy will appear here after calculation.</p>
+    </section>
+    <section aria-labelledby="comparison-heading">
+      <p class="eyebrow">Code-fix comparison</p><h2 id="comparison-heading">Before code fix vs current result</h2>
+      <p>Save the actual inputs and result before editing the calculation. The saved result is stored in this browser, not in the project.</p>
+      <div class="actions"><button type="button" id="capture" disabled>Save before code fix</button><button type="button" class="secondary" id="recapture" hidden>Recapture before result</button><button type="button" class="secondary" id="reset-snapshot" hidden>Reset saved result</button></div>
+      <p id="snapshot-status" aria-live="polite">No before-code-fix result saved.</p>
+      <div class="table-scroll" id="comparison-table-wrap" hidden><table><caption>Saved and current results</caption><thead><tr><th scope="col">Measure</th><th scope="col">Before code fix</th><th scope="col">Current result</th><th scope="col">Change</th></tr></thead><tbody id="comparison-rows"></tbody></table></div>
+      <p class="message error" id="storage-error" role="alert" hidden></p>
+    </section>
+  </main>
+  <footer class="wrap">Estimates use the local calculation in lighting.js. Restart the server after changing that file.</footer>
+</body>
+</html>

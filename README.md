@@ -1,15 +1,11 @@
-# Connected-lighting workshop kit
+# Token and context optimization with GitHub Copilot
 
-This package contains a one-hour, synthetic-data workshop for practicing context selection, bounded prompts, edge-case verification, and handoff with Copilot Chat.
+Practice selecting input context, bounding output, and handing essential state to a fresh chat using a fictional Lighting Energy Estimator. The calculation fix is the practice task, not the optimization itself.
 
-## Start here
+## Start
 
-Learners: open **only the `workspace\` folder** in VS Code, then read `workspace\README.md` (which appears as `README.md` in the opened folder). Run all terminal commands from that opened folder.
+1. Clone the complete kit: `git clone https://github.com/perinbaraj/lighting-workshop.git` (or download it intact).
+2. Install Node.js 22+ and VS Code with Copilot Chat. In VS Code, choose **File > Open Folder** and open the kit's `workspace` folder, not the repository root.
+3. Open `workspace/README.md` and follow the complete walkthrough. From a terminal in `workspace`, run `node --version` and `npm start`, then open the printed loopback URL. No package installation is required.
 
-The `examples\` directory contains the starter, reference, and intentionally incorrect variants used by the helper. Facilitator instructions are in `FACILITATOR.md`; these and the reference examples are siblings outside `workspace\` and therefore are not included in the learner's opened or indexed workspace. Do not open the package root as the learner workspace.
-
-## Synthetic-only notice
-
-Every inventory value, scenario, and assumption is fictional and instructional only. This exercise is not based on Signify specifications, and its estimator is not a product-specific energy model, lighting-design or compliance tool, or savings guarantee. Do not use its figures for customer proposals or engineering decisions.
-
-See `FACILITATOR.md` for preparation and facilitation, and `workspace\README.md` for participant instructions.
+The fictional data is not engineering or compliance advice, a product specification, or a savings guarantee. `examples/` contains facilitator variants; `legacy/` archives the previous Python kit and is not the active workshop. Opening only `workspace` helps avoid attaching answers, but is not an access-control boundary. Do not push or share participant observations without permission.

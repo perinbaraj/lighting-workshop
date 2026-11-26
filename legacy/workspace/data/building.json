@@ -1,0 +1,26 @@
+{
+  "building_name": "Example Office Building",
+  "currency": "synthetic training scenario",
+  "zones": [
+    {
+      "name": "Office",
+      "fixture_count": 48,
+      "baseline_watts": 60,
+      "proposed_watts": 36,
+      "annual_hours": 2500,
+      "control_reduction": 0.20,
+      "controls_eligible": true,
+      "emergency": false
+    },
+    {
+      "name": "Emergency",
+      "fixture_count": 10,
+      "baseline_watts": 20,
+      "proposed_watts": 10,
+      "annual_hours": 8760,
+      "control_reduction": 0.20,
+      "controls_eligible": false,
+      "emergency": true
+    }
+  ]
+}
